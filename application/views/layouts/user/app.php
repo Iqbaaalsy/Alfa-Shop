@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<title><?= isset($title) ? $title : 'CISHOP' ?> - Online Shop</title>
+	<title><?= isset($title) ? $title : 'ASHOP' ?> - Alfa Shop</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<!-- Montserrat Font -->
 	<link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap" rel="stylesheet">
@@ -32,18 +32,19 @@
 					<div class="col-lg-4 col-sm-12 mb-3">
 						<h4>Kontak</h4>
 						<p class="mt-4">
-							Jln A.Yani Km 30 No 59 Banjarbaru
+							Jln Hidayah
 							<br><br>
-							WA: +62 896 2046 6619 <br>
-							MAIL: olshop@mail.com
+							WA : +62 821 7528 0763 <br>
+							mail : gaspar.ferdiansyah@gmail.com
 						</p>
 					</div>
 					<div class="col-lg-4 col-sm-12 mb-3">
 						<h4>Bantuan</h4>
 						<div class="mt-4">
 							<a href="" class="text-white">Tentang Kami</a><br>
-							<a href="" class="text-white">Cara Belanja</a><br>
-							<a href="" class="text-white">Konfirmasi Transfer</a>
+							<a href="" class="text-white">Kesehatan</a><br>
+							<a href="" class="text-white">Olahraga</a><br>
+
 						</div>
 					</div>
 					<div class="col-lg-4 col-sm-12 mb-3">
@@ -62,7 +63,7 @@
 				<div class="container mt-3">
 					<div class="row">
 						<div class="col-lg-6 col-sm-12">
-							<p>&copy; 2020 All Reserved Online Shop</p>
+							<p>&copy; 2025 All Reserved Alfa Shop</p>
 						</div>
 						<div class="col-lg-6 col-sm-12">
 							<a href="" class="text-white">Developer</a> |

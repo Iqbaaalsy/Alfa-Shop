@@ -7,7 +7,10 @@
                 <div class="col-6 col-lg-3 col-sm-6">
                     <figure class="figure">
                         <div class="figure-img">
-                            <img src="<?=$row->image ? base_url("images/product/$row->image") : base_url("images/product/default.jpg") ?>" class="figure-img img-fluid" alt="">
+                            <!-- Tambahkan kelas 'shadow' pada img -->
+                            <img src="<?=$row->image ? base_url("images/product/$row->image") : base_url("images/product/default.jpg") ?>" 
+                                class="figure-img img-fluid shadow" 
+                                alt="">
                             <a href="<?= base_url("shop/detail/$row->product_slug") ?>" class="d-flex justify-content-center">
                                 <img src="<?= base_url() ?>assets/img/detail.png" alt="" class="align-self-center">
                             </a>

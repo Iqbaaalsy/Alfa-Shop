@@ -18,9 +18,9 @@ class Home extends MY_Controller
         $data['slider'] = $this->home->orderBy('sequence', 'asc')->get();
 
         $this->home->table = 'product';
-        $data['productL'] = $this->home->where('type', 'L')->where('delete', 1)
+        $data['productL'] = $this->home->where('type', 'K')->where('delete', 1)
                                 ->orderBy('id', 'DESC')->paginate($page)->get();
-        $data['productW'] = $this->home->where('type', 'W')->where('delete', 1)
+        $data['productW'] = $this->home->where('type', 'O')->where('delete', 1)
                                 ->orderBy('id', 'DESC')->paginate($page)->get();
         $data['page'] = 'pages/users/home';
         $this->view($data);

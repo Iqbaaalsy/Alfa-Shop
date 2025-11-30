@@ -27,23 +27,23 @@
             </div>
             <div class="form-group">
                 <label for="">Ukuran</label>
-                <?= form_input('size', $input->size, ['class' => 'form-control', 'placeholder' => 'Contoh: S, M, L, XL, ...', 'required' => true]) ?>
+                <?= form_input('size', $input->size, ['class' => 'form-control', 'placeholder' => 'Contoh: S, M, L, XL, Kosongkan(-), ...', 'required' => true]) ?>
                 <?= form_error('size') ?>
             </div>
             <div class="form-group">
                 <label for="">Warna</label>
-                <?= form_input('color', $input->color, ['class' => 'form-control', 'placeholder' => 'Contoh: Merah, Biru, Merah Mudah, ...', 'required' => true]) ?>
+                <?= form_input('color', $input->color, ['class' => 'form-control', 'placeholder' => 'Contoh: Merah, Biru, Merah Mudah, Kosongkan(-), ...', 'required' => true]) ?>
             </div>
             <div class="form-group">
                 <label for="">Tipe</label>
                 <br>
                 <div class="form-check form-check-inline">
-                    <?= form_radio(['name' => 'type', 'value' => 'L', 'checked' => $input->type == 'L' ? true : false, 'class' => 'form-check-input']) ?>
-                    <label for="" class="form-check-label">Laki-Laki</label>
+                    <?= form_radio(['name' => 'type', 'value' => 'K', 'checked' => $input->type == 'K' ? true : false, 'class' => 'form-check-input']) ?>
+                    <label for="" class="form-check-label">Kesehatan</label>
                 </div>
                 <div class="form-check form-check-inline">
-                    <?= form_radio(['name' => 'type', 'value' => 'W', 'checked' => $input->type == 'W' ? true : false, 'class' => 'form-check-input']) ?>
-                    <label for="" class="form-check-label">Wanita</label>
+                    <?= form_radio(['name' => 'type', 'value' => 'O', 'checked' => $input->type == 'O' ? true : false, 'class' => 'form-check-input']) ?>
+                    <label for="" class="form-check-label">Olahraga</label>
                 </div>
             </div>
             <div class="form-group">

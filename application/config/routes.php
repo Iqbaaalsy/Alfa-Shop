@@ -59,5 +59,19 @@ $route['admin/product/(:num)'] = 'admin/product/index/$1';
 $route['admin/slider/(:num)'] = 'admin/slider/index/$1';
 $route['admin/order/(:num)'] = 'admin/order/index/$1';
 $route['admin/setting/(:num)'] = 'admin/setting/index/$1';
+// Rute Shop
+$route['shop/kesehatan/(:num)'] = 'shop/kesehatan/$1';  // Paginasi untuk kesehatan
+$route['shop/olahraga/(:num)'] = 'shop/olahraga/$1';  // Paginasi untuk olahraga
+$route['shop/category/(:any)/(:num)'] = 'shop/category/$1/$2';  // Halaman kategori dengan paginasi
+$route['shop/search/(:num)'] = 'shop/search/$1';  // Halaman pencarian dengan paginasi
+$route['shop/detail/(:any)'] = 'shop/detail/$1';  // Halaman detail produk
+$route['shop/autosuggest'] = 'shop/autosuggest';
 
-$route['myorder/(:num)'] = 'myorder/index/$1';
+
+// Rute My Order
+$route['myorder'] = 'myorder/index';
+$route['myorder/detail/(:any)'] = 'myorder/detail/$1';
+
+
+// Rute Logout
+$route['logout'] = 'logout/index'; // Rute untuk logout

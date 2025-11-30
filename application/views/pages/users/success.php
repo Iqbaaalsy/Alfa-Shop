@@ -35,10 +35,9 @@
                     <p>Terima kasih sudah berbelanja.</p>
                     <p>Silahkan lakukan pembayaran sesuai total bayar di atas dan transfer pada salah satu rekening di bawah ini :</p>
                     <ul>
-                        <li><strong>BCA 3209123123</strong> a/n Online Shop</li>
-                        <li><strong>BRI 10103209123123</strong> a/n Online Shop</li>
-                        <li><strong>BNI 45103209123123</strong> a/n Online Shop</li>
-                        <li><strong>Mandiri 45156209123123</strong> a/n Online Shop</li>
+                        <li><strong>BCA 6282091883</strong> a/n Gaspar Ferdiansyah</li>
+                        <li><strong>OVO 082175280763</strong> a/n Alfa Shop</li>
+                        <li><strong>BNI 1226991633</strong> a/n Gaspar Ferdiansyah</li>
                     </ul>
 
                     <p>Jika sudah, silahkan lakukan konfirmasi pembayaran <a href="<?= base_url("/myorder/detail/$content->invoice") ?>">klik disini</a>!</p>

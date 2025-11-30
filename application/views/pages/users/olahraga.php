@@ -1,7 +1,7 @@
 <div class="container my-3">
     <div class="row">
         <div class="col-md-9 col sm-12">
-            <h4>PRIA</h4>
+            <h4>Olahraga</h4>
             <div class="row text-center mt-3 mb-4">
                 <?php foreach($content as $row): ?>
                 <div class="col-6 col-lg-3 col-sm-6">
@@ -20,7 +20,7 @@
                 </div>
                 <?php endforeach ?>
             </div>
-            
+
             <nav arial-label="Page navigation example" class="mt-2">
                 <?= $pagination ?>
             </nav>

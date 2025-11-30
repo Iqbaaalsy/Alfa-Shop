@@ -2,10 +2,11 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Product_model extends MY_Model 
+class Product_model extends MY_Model
 {
     protected $perPage = 5;
 
+    // Fungsi untuk mendapatkan nilai default produk
     public function getDefaultValues()
     {
         return [
@@ -22,59 +23,23 @@ class Product_model extends MY_Model
         ];
     }
 
+    // Fungsi untuk mendapatkan aturan validasi
     public function getValidationRules()
     {
-        $validationRules = [
-            [
-                'field' => 'id_category',
-                'label' => 'Kategori',
-                'rules' => 'required'
-            ],
-            [
-                'field' => 'slug',
-                'label' => 'Slug',
-                'rules' => 'trim|required|callback_unique_slug'
-            ],
-            [
-                'field' => 'title',
-                'label' => 'Nama Produk',
-                'rules' => 'trim|required'
-            ],
-            [
-                'field' => 'description',
-                'label' => 'Deskripsi',
-                'rules' => 'trim|required'
-            ],
-            [
-                'field' => 'size',
-                'label' => 'Ukuran',
-                'rules' => 'trim|required'
-            ],
-            [
-                'field' => 'color',
-                'label' => 'Warna',
-                'rules' => 'trim|required'
-            ],
-            [
-                'field' => 'type',
-                'label' => 'Tipe',
-                'rules' => 'required'
-            ],
-            [
-                'field' => 'price',
-                'label' => 'Harga',
-                'rules' => 'trim|required|numeric'
-            ],
-            [
-                'field' => 'is_available',
-                'label' => 'Ketersediaan',
-                'rules' => 'required'
-            ]
+        return [
+            ['field' => 'id_category', 'label' => 'Kategori', 'rules' => 'required'],
+            ['field' => 'slug', 'label' => 'Slug', 'rules' => 'trim|required|callback_unique_slug'],
+            ['field' => 'title', 'label' => 'Nama Produk', 'rules' => 'trim|required'],
+            ['field' => 'description', 'label' => 'Deskripsi', 'rules' => 'trim|required'],
+            ['field' => 'size', 'label' => 'Ukuran', 'rules' => 'trim|required'],
+            ['field' => 'color', 'label' => 'Warna', 'rules' => 'trim|required'],
+            ['field' => 'type', 'label' => 'Tipe', 'rules' => 'required'],
+            ['field' => 'price', 'label' => 'Harga', 'rules' => 'trim|required|numeric'],
+            ['field' => 'is_available', 'label' => 'Ketersediaan', 'rules' => 'required']
         ];
-
-        return $validationRules;
     }
 
+    // Fungsi untuk meng-upload gambar produk
     public function uploadImage($fieldName, $fileName) 
     {
         $config = [
@@ -98,11 +63,27 @@ class Product_model extends MY_Model
         }
     }
 
+    // Fungsi untuk menghapus gambar produk
     public function deleteImage($fileName)
     {
-        if (file_exists("./images/product/$fileName")) {
-            unlink("./images/product/$fileName");
+        $filePath = "./images/product/$fileName";
+        if (file_exists($filePath)) {
+            unlink($filePath);
         }
+    }
+
+    // Fungsi untuk mendapatkan saran produk berdasarkan keyword
+    public function get_product_suggestions($keyword)
+    {
+        $this->db->like('title', $keyword);           // Menyaring berdasarkan title
+        $this->db->or_like('description', $keyword);  // Menyaring berdasarkan description
+        $this->db->where('is_available', 1);         // Pastikan produk tersedia
+        $this->db->where('delete', 1);                // Pastikan produk tidak terhapus
+        $this->db->limit(10);                         // Batasi jumlah hasil, misalnya hanya 10 produk
+
+        $query = $this->db->get('product');
+
+        return $query->result_array(); // Mengembalikan hasil sebagai array
     }
 }
 
